@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RuangKita.id</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        #map {
+            height: 100vh;
+        }
+
+        .title {
+            position: absolute;
+            top: 10px;
+            left: 50px;
+            background: white;
+            padding: 10px;
+            z-index: 1000;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="title">RuangKita.id - Peta Tata Ruang</div>
+<div id="map"></div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+    // Inisialisasi peta (contoh: Semarang)
+    var map = L.map('map').setView([-6.9667, 110.4167], 12);
+
+    // Base map dari OpenStreetMap
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    // Contoh data zonasi (dummy)
+    var zonasi = {
+        "type": "FeatureCollection",
+        "features": [
+            {
+                "type": "Feature",
+                "properties": {
+                    "nama": "Zona Permukiman",
+                    "keterangan": "Untuk rumah tinggal"
+                },
+                "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[110.40, -6.97],[110.42, -6.97],[110.42, -6.95],[110.40, -6.95],[110.40, -6.97]]]
+                }
+            }
+        ]
+    };
+
+    // Tampilkan zonasi ke peta
+    L.geoJSON(zonasi, {
+        style: {
+            color: "green",
+            fillOpacity: 0.5
+        },
+        onEachFeature: function (feature, layer) {
+            layer.bindPopup(
+                "<b>" + feature.properties.nama + "</b><br>" +
+                feature.properties.keterangan
+            );
+        }
+    }).addTo(map);
+
+</script>
+
+</body>
+</html>
