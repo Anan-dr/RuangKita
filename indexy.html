@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RuangKita.id</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        #map {
+            height: 100vh;
+        }
+
+        .title {
+            position: absolute;
+            top: 10px;
+            left: 50px;
+            background: white;
+            padding: 10px;
+            z-index: 1000;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="title">RuangKita.id - Peta Tata Ruang</div>
+<div id="map"></div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+    // Inisialisasi peta (contoh: Semarang)
+    var map = L.map('map').setView([-6.9667, 110.4167], 12);
+
+    // Base map dari OpenStreetMap
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    // Contoh data zonasi (dummy)
+    var zonasi = {
+"type": "FeatureCollection",
+"name": "zonasi",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "id": null, "SRN": "PERMUKIMAN" }, "geometry": { "type": "MultiPolygon", "coordinates": [ [ [ [ 109.896803112249785, -7.703944259275755 ], [ 109.900672551248505, -7.655462286125909 ], [ 109.934115559737322, -7.657653681000548 ], [ 109.926653070239809, -7.703122577048626 ], [ 109.896803112249785, -7.703944259275755 ] ] ] ] } },
+{ "type": "Feature", "properties": { "id": null, "SRN": null }, "geometry": { "type": "MultiPolygon", "coordinates": [ [ [ [ 109.821901828774756, -7.659845064606166 ], [ 109.859767053262118, -7.662036436939614 ], [ 109.856450391263223, -7.714899869918209 ], [ 109.817756001276166, -7.71353043409909 ], [ 109.821901828774756, -7.659845064606166 ] ] ] ] } },
+{ "type": "Feature", "properties": { "id": null, "SRN": null }, "geometry": { "type": "MultiPolygon", "coordinates": [ [ [ [ 109.863221909510969, -7.663406038922472 ], [ 109.860458024511914, -7.713256546403248 ], [ 109.892519090501196, -7.703396471301443 ], [ 109.89473019850044, -7.664227797997746 ], [ 109.863221909510969, -7.663406038922472 ] ] ] ] } }
+]
+}
+
+    };
+
+    // Tampilkan zonasi ke peta
+    L.geoJSON(zonasi, {
+        style: {
+            color: "green",
+            fillOpacity: 0.5
+        },
+        onEachFeature: function (feature, layer) {
+            layer.bindPopup(
+                "<b>" + feature.properties.nama + "</b><br>" +
+                feature.properties.keterangan
+            );
+        }
+    }).addTo(map);
+
+</script>
+
+</body>
+</html>
